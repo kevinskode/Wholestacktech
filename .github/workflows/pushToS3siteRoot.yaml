@@ -1,0 +1,40 @@
+name: Sync Folder to S3
+
+env:
+  BUCKET: wholestacktech-customresourcestack-1n-s3bucketroot-kirjg1vcxvvt
+  DISTRIBUTION_ID: ECI4ASQE2P0EW
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "www/**"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  sync-to-s3:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::728866571318:role/wholestacktech-deploy
+          aws-region: us-east-1
+
+      - name: Sync folder to bucket
+        run: aws s3 sync ./www "s3://$BUCKET" --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" \
+            --paths "/*"
