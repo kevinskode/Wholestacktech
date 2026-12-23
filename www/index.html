@@ -1381,6 +1381,25 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
 .tg-img .co { display: none; }
 
 .tgroup-h { align-items: center !important; }
+/* Placeholders and trust section */
+.ph { background: #FFF1B8; color: #5C4300; border: 1px dashed #B98A00; border-radius: 4px; padding: 0 5px; font-weight: 600; }
+.ph-bar { background: #FFF1B8; color: #5C4300; font-size: 14.5px; border-bottom: 1px dashed #B98A00; }
+.ph-bar .wrap { padding-block: 9px; }
+.tm-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-bottom: 6px; }
+.tm-photo.empty { display: grid; place-items: center; background: #FFF1B8; color: #5C4300; border: 1px dashed #B98A00; font-size: 13px; font-weight: 700; }
+.tm .tm-past { font-size: 14px; }
+.revs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rev { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 14px; align-content: space-between; }
+.rev p { font-size: 16.5px; }
+.rev footer { background: none; color: var(--muted); font-size: 14.5px; padding: 0; margin: 0; }
+.rev footer b { color: var(--ink); display: block; }
+.creds { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 24px; list-style: none; padding: 0; }
+.creds li { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+.creds .ico { color: var(--green); }
+.legal { max-width: 760px; display: grid; gap: 28px; }
+.legal h2 { font-size: 23px; font-weight: 800; margin-bottom: 8px; }
+.legal ul { padding-left: 20px; display: grid; gap: 6px; }
+@media (max-width: 860px) { .revs { grid-template-columns: 1fr; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1421,6 +1440,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
 </svg>
 
 
+<div class="ph-bar" id="ph-bar" hidden></div>
 <div class="topbar"><div class="wrap"><span><b>Mon–Fri 7am–7pm, Sat 9am–2pm</b></span><span class="hide-sm">Homes and businesses across Oakland County, Michigan</span></div></div>
 <header class="site-head">
   <div class="wrap">
@@ -1443,19 +1463,21 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       <div class="foot-brand">
         <b class="foot-logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32.0 32.0" width="30" height="30"><path d="M2.60 19.95L16.00 27.70L16.00 31.40L2.60 23.65Z" fill="#6CCB98"/><path d="M16.00 27.70L29.40 19.95L29.40 23.65L16.00 31.40Z" fill="#47A577"/><path d="M16.00 12.20L29.40 19.95L16.00 27.70L2.60 19.95Z" fill="#8AD9B0"/><path d="M2.60 15.25L16.00 23.00L16.00 26.70L2.60 18.95Z" fill="#3D86D9"/><path d="M16.00 23.00L29.40 15.25L29.40 18.95L16.00 26.70Z" fill="#2A6BB8"/><path d="M16.00 7.50L29.40 15.25L16.00 23.00L2.60 15.25Z" fill="#5B9BE3"/><path class="wst-sh" d="M16.00 9.21L26.45 15.25L16.00 21.30L5.55 15.25Z" fill="#0E3C6E" opacity=".28"/><path d="M2.60 8.35L16.00 16.10L16.00 19.80L2.60 12.05Z" fill="#F2C94C"/><path d="M16.00 16.10L29.40 8.35L29.40 12.05L16.00 19.80Z" fill="#D9AD2D"/><path d="M16.00 0.60L29.40 8.35L16.00 16.10L2.60 8.35Z" fill="#F8D978"/></svg><span>Whole Stack <span>Tech</span></span></b>
         <p>Every layer of your IT, from the cables to the cloud. For homes and businesses in Oakland County, Michigan.</p>
-        <span class="tel num">(248) 555-0142</span>
-        <p style="margin-top:6px">Mon–Fri 7am–7pm · Sat 9am–2pm<br><a class="foot-mail" href="mailto:help@wholestacktech.com">help@wholestacktech.com</a></p>
+        <span class="tel num" id="foot-tel"></span>
+        <p style="margin-top:6px">Mon–Fri 7am–7pm · Sat 9am–2pm<br><a class="foot-mail" id="foot-mail" href="#contact"></a></p>
       </div>
       <div><h4>Home help</h4><ul id="foot-home"></ul></div>
       <div><h4>Business IT</h4><ul id="foot-biz"></ul></div>
       <div><h4>Company</h4><ul>
         <li><a href="#about">About and service area</a></li>
         <li><a href="#contact">Contact us</a></li>
+        <li><a href="#safety">How to know it's really us</a></li>
+        <li id="foot-privacy" hidden><a href="#privacy">Privacy policy</a></li>
         <li><a href="#home-help">Get home help</a></li>
         <li><a href="#assessment">Book a business assessment</a></li>
       </ul></div>
     </div>
-    <div class="foot-base">© 2026 Whole Stack Tech · wholestacktech.com · Royal Oak, Michigan</div>
+    <div class="foot-base">© 2026 <span id="foot-legal">Whole Stack Tech</span> · wholestacktech.com · Royal Oak, Michigan</div>
   </div>
 </footer>
 
@@ -2361,8 +2383,35 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
 (function () {
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function icon(id) { return '<svg class="ico"><use href="#i-' + id + '"/></svg>'; }
-  var PHONE = '(248) 555-0142', TEL = 'tel:+12485550142';
-  var BADGE = { pop: 'Popular', rec: 'Recommended', free: 'Free', urgent: 'Deadline' };
+  /* =================================================================
+     FILL THIS IN. Everything the site needs from you is here and in TEAM
+     (search "var TEAM"). Leave a value as '' until you have the real one.
+     Blank items show as yellow [placeholders] when you open this file on
+     your computer, or add ?preview to the address. The public site hides them.
+     Only enter things that are true.
+     ================================================================= */
+  var SITE = {
+    phone: '(248) 555-0142',              // PLACEHOLDER: 555-01xx numbers are fake. Put your real number here.
+    email: 'help@wholestacktech.com',     // The domain needs mail (MX) records before this can receive anything.
+    formEndpoint: '',                     // URL that receives form leads as JSON, e.g. from Formspree.
+    reply: 'the same business day',       // Finishes the sentence "We reply ..."
+    legalName: '',                        // e.g. 'Your Company LLC'
+    insurance: '',                        // e.g. 'General liability, cyber and E&O insured'. Only if the policies are active.
+    certs: [],                            // e.g. ['CompTIA Security+', 'Microsoft 365 Certified'], current ones only
+    reviewsUrl: '',                       // Link to your Google reviews
+    reviews: [                            // Real customer words, used with their permission
+      { quote: '', name: '', town: '', job: '' },
+      { quote: '', name: '', town: '', job: '' },
+      { quote: '', name: '', town: '', job: '' }
+    ],
+    remoteTool: '',                       // The remote support program you use
+    privacyReviewed: ''                   // Date you approved the privacy policy, e.g. 'January 5, 2027'. Blank keeps it off the public site.
+  };
+  var PREVIEW = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || /[?&]preview\b/.test(location.search);
+  function ph(v, label) { return v ? esc(v) : (PREVIEW ? '<span class="ph">[' + esc(label) + ']</span>' : ''); }
+  var PHONE = SITE.phone, TEL = 'tel:+1' + SITE.phone.replace(/\D/g, '');
+  var REPLY = SITE.reply, REPLY_CAP = REPLY.charAt(0).toUpperCase() + REPLY.slice(1);
+  var BADGE = { pop: 'Common', rec: 'Recommended', free: 'Free', urgent: 'Deadline' };
   function badge(b) { return b ? ' <span class="badge ' + b + '">' + BADGE[b] + '</span>' : ''; }
 
   /* =================================================================
@@ -3229,7 +3278,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     ["New hires wait days for a computer", "Ex-employees still have email or file access", "Nobody knows what accounts each person has", "Shared passwords"],
     ["Computers ready before day one", "Accounts and permissions set by role", "A checklist for every departure", "Same-day account shutoff", "Recovering company devices and data"],
     "A staffing agency found two former employees still had access to client files. We built onboarding and offboarding checklists and cleaned up every account.",
-    [["How much notice do you need for a new hire?", "A few days is ideal for ordering a computer. Accounts can be same day."], ["What about someone leaving on bad terms?", "Call us and we shut off access within the hour."]],
+    [["How much notice do you need for a new hire?", "A few days is ideal for ordering a computer. Accounts can be same day."], ["What about someone leaving on bad terms?", "Call us before the conversation if you can, and we time the lockout to match."]],
     ['help-desk', 'mfa', 'device-management']);
   T('biz', 'device-management', 'managed', 'Computer & device management', 'Every device tracked and protected',
     "Every laptop, desktop, phone and tablet enrolled, updated, encrypted and tracked, so you know what you own and can wipe it if it's lost.",
@@ -3363,7 +3412,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     ['it-strategy', 'cmmc', 'hipaa']);
 
   /* ---------- BUSINESS: Microsoft 365 & cloud ---------- */
-  T('biz', 'm365-migration', 'm365', 'Microsoft 365 migration', 'Email and files moved, nothing lost',
+  T('biz', 'm365-migration', 'm365', 'Microsoft 365 migration', 'Email and files moved and checked',
     "Moving from an old Exchange server, GoDaddy, Google or another tenant to Microsoft 365, with every email, calendar and contact moved and a cutover over a weekend.",
     ["Old Exchange server", "Email through GoDaddy or a web host", "Acquiring another company", "Mixed email systems"],
     ["Migration plan and schedule", "Move mailboxes, calendars and contacts", "Set up two-step sign-in and security", "Configure phones and Outlook", "On-site help the first morning"],
@@ -3580,9 +3629,10 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     return '<' + tag + ' class="board-row"' + (href ? ' href="' + href + '"' : '') + '><h3>' + esc(m[0]) + badge(m[4]) + '</h3><p>' + esc(m[1]) + '</p><div class="price num">' + esc(m[2]) + '<small>' + esc(m[3]) + '</small></div></' + tag + '>';
   }
   function bizRow(s) { return '<a class="biz-row" href="#biz-' + s.id + '"><h3>' + esc(s.name) + badge(s.tag) + '</h3><p>' + esc(s.short) + '</p><span class="arrow">' + icon('arrow') + '</span></a>'; }
-  function ctaHome() { return '<section><div class="wrap"><div class="cta"><div><h2>Something not working?</h2><p>Call, text or send the form. We reply within one business hour.</p></div><div class="acts"><a class="btn" href="#home-help">Get help</a><a class="tel num" href="' + TEL + '">' + PHONE + '</a></div></div></div></section>'; }
+  function ctaHome() { return '<section><div class="wrap"><div class="cta"><div><h2>Something not working?</h2><p>Call, text or send the form. We reply ' + esc(REPLY) + '.</p></div><div class="acts"><a class="btn" href="#home-help">Get help</a><a class="tel num" href="' + TEL + '">' + PHONE + '</a></div></div></div></section>'; }
   function ctaBiz() { return '<section><div class="wrap"><div class="cta"><div><h2>Planning a project or need ongoing support?</h2><p>Start with a free discovery call or IT assessment. You get a written plan either way.</p></div><div class="acts"><a class="btn" href="#assessment">Talk to us</a><a class="tel num" href="' + TEL + '">' + PHONE + '</a></div></div></div></section>'; }
 
+  function formNote() { return (SITE.privacyReviewed ? '<a href="#privacy">Privacy policy</a>' : '') + (SITE.formEndpoint ? '' : ph('', 'Form not connected: set formEndpoint')); }
   function homeForm(id, compact) {
     return '<div class="quick"><h2>Get help today</h2><p class="sub">Tell us what\'s wrong and we\'ll call you back.</p>' +
       '<form id="' + id + '" novalidate data-form="home">' +
@@ -3591,19 +3641,19 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
         '<div class="field"><label for="' + id + '-msg">What\'s going on? <small>(optional)</small></label><textarea id="' + id + '-msg" placeholder="Printer says offline, Wi-Fi drops upstairs…"></textarea></div>' +
         '<p class="form-err" hidden>Add your name and a phone number or email.</p>' +
         '<button class="btn wide" type="submit">Get a call back</button>' +
-        '<p class="form-note">We reply within one business hour. Preview: this form isn\'t connected yet.</p>' +
+        '<p class="form-note">We reply ' + esc(REPLY) + '. ' + formNote() + '</p>' +
       '</form>' +
       '<div class="or">or call</div><a class="phone-big num" href="' + TEL + '">' + icon('phone') + PHONE + '</a><p class="hours">Mon–Fri 7am–7pm · Sat 9am–2pm</p></div>';
   }
   function bizForm(id, dark) {
-    return '<div class="quick"><h2>Talk to a senior technician</h2><p class="sub">Ongoing support or a one-time project. We\'ll call you back the same business day.</p>' +
+    return '<div class="quick"><h2>Talk to a senior technician</h2><p class="sub">Ongoing support or a one-time project. We\'ll get back to you ' + esc(REPLY) + '.</p>' +
       '<form id="' + id + '" novalidate data-form="business">' +
         '<div class="row2"><div class="field"><label for="' + id + '-name">Name</label><input id="' + id + '-name" autocomplete="name"></div><div class="field"><label for="' + id + '-company">Company</label><input id="' + id + '-company" autocomplete="organization"></div></div>' +
         '<div class="row2"><div class="field"><label for="' + id + '-phone">Phone or email</label><input id="' + id + '-phone" autocomplete="tel"></div><div class="field"><label for="' + id + '-size">People on computers</label><select id="' + id + '-size"><option>1 to 5</option><option selected>6 to 25</option><option>26 to 75</option><option>76 to 200</option><option>200+</option></select></div></div>' +
         '<div class="field"><label for="' + id + '-topic">What do you need?</label><select id="' + id + '-topic"><option>Ongoing IT support (managed IT)</option>' + PROJ_ORDER.map(function (k) { return '<option>' + esc(PROJ[k].title) + '</option>'; }).join('') + BIZ.filter(function (s) { return !PROJ[s.id] && s.id !== 'managed'; }).map(function (s) { return '<option>' + esc(s.name) + '</option>'; }).join('') + '<option>Something else</option><option>Something\'s broken now</option></select></div>' +
         '<p class="form-err" hidden>Add your name and a phone number or email.</p>' +
         '<button class="btn wide" type="submit">Request a call</button>' +
-        '<p class="form-note">Free discovery call or assessment. No obligation. Preview: this form isn\'t connected yet.</p>' +
+        '<p class="form-note">Free discovery call or assessment. No obligation. ' + formNote() + '</p>' +
       '</form>' +
       '<div class="or">or call</div><a class="phone-big num" href="' + TEL + '">' + icon('phone') + PHONE + '</a></div>';
   }
@@ -3623,12 +3673,13 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
   }
 
   /* ================= TEAM & LIFE ================= */
-  // Fill in names and years. Leave name blank to show the specialty only.
+  // Fill in for each person. photo is a path under www, e.g. 'team/sam.jpg'. past is real earlier work,
+  // e.g. 'Ran IT for a 200-person manufacturer'. Blank fields stay off the public site. Copy a row to add a fifth person.
   var TEAM = [
-    { name: '', years: '', icon: 'server', tint: '#DDF2E6', role: 'Infrastructure & networks', bio: 'Servers, networks and Wi-Fi, from a closet rack to a full plant floor.', skills: ['Windows Server & Active Directory', 'Firewalls, Wi-Fi & cabling', 'Backup & disaster recovery'] },
-    { name: '', years: '', icon: 'shield', tint: '#DCEBF8', role: 'Security & compliance', bio: 'Locks down accounts, watches for threats and handles the audit paperwork.', skills: ['Threat response & cleanup', 'CMMC, NIST 800-171 & HIPAA', 'Email & identity security'] },
-    { name: '', years: '', icon: 'cloud', tint: '#FFF1C9', role: 'Microsoft 365, cloud & automation', bio: 'Moves companies to the cloud and puts AI to work on the busywork.', skills: ['Microsoft 365 & Intune', 'Migrations & supplier portals', 'Copilot & Power Automate'] },
-    { name: '', years: '', icon: 'monitor', tint: '#FDE6DC', role: 'Help desk & home support', bio: 'The patient one. Fixes the laptop, the printer and the scam, then explains it.', skills: ['Windows, Mac, iPhone & Android', 'Home Wi-Fi & scams', 'Lessons for any skill level'] }
+    { name: '', years: '', past: '', photo: '', icon: 'server', tint: '#DDF2E6', role: 'Infrastructure & networks', bio: 'Servers, networks and Wi-Fi, from a closet rack to a full plant floor.', skills: ['Windows Server & Active Directory', 'Firewalls, Wi-Fi & cabling', 'Backup & disaster recovery'] },
+    { name: '', years: '', past: '', photo: '', icon: 'shield', tint: '#DCEBF8', role: 'Security & compliance', bio: 'Locks down accounts, watches for threats and handles the audit paperwork.', skills: ['Threat response & cleanup', 'CMMC, NIST 800-171 & HIPAA', 'Email & identity security'] },
+    { name: '', years: '', past: '', photo: '', icon: 'cloud', tint: '#FFF1C9', role: 'Microsoft 365, cloud & automation', bio: 'Moves companies to the cloud and puts AI to work on the busywork.', skills: ['Microsoft 365 & Intune', 'Migrations & supplier portals', 'Copilot & Power Automate'] },
+    { name: '', years: '', past: '', photo: '', icon: 'monitor', tint: '#FDE6DC', role: 'Help desk & home support', bio: 'The patient one. Fixes the laptop, the printer and the scam, then explains it.', skills: ['Windows, Mac, iPhone & Android', 'Home Wi-Fi & scams', 'Lessons for any skill level'] }
   ];
   function teamHTML(side) {
     var head = side === 'business' ? ['The people behind your IT', 'No call center, no junior techs learning on your systems. Every technician on our team has 7 to 25 years in IT, and you\'ll know us by name.'] :
@@ -3636,22 +3687,57 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       ['A local team with a lot of miles', 'Every technician on our team has 7 to 25 years in IT. Between us we\'ve run help desks, server rooms, security programs and supplier portals. Here\'s what we cover.'];
     return '<section class="team-sec"><div class="wrap"><div class="sec-head"><div><h2>' + head[0] + '</h2><p>' + head[1] + '</p></div>' + (side ? '<a class="link" href="#about">About us →</a>' : '') + '</div>' +
       '<div class="team">' + TEAM.map(function (m) {
-        return '<article class="tm" style="--t:' + m.tint + '"><span class="tm-ico">' + icon(m.icon) + '</span>' +
-          '<h3>' + (m.name ? esc(m.name) : esc(m.role)) + '</h3>' + (m.name ? '<p class="tm-role">' + esc(m.role) + '</p>' : '') + '<p>' + esc(m.bio) + '</p><ul>' + m.skills.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></article>';
+        return '<article class="tm" style="--t:' + m.tint + '">' + (m.photo ? '<img class="tm-photo" src="' + esc(m.photo) + '" alt="' + esc(m.name || m.role) + '">' : PREVIEW ? '<span class="tm-photo empty">Photo</span>' : '<span class="tm-ico">' + icon(m.icon) + '</span>') +
+          '<h3>' + (ph(m.name, 'First name') || esc(m.role)) + '</h3>' + (m.name || PREVIEW ? '<p class="tm-role">' + esc(m.role) + '</p>' : '') +
+          (m.years || PREVIEW ? '<p class="tm-past"><b>' + ph(m.years, 'Number') + ' years in IT</b></p>' : '') + (m.past || PREVIEW ? '<p class="tm-past">' + ph(m.past, 'Past role or employer type') + '</p>' : '') + '<p>' + esc(m.bio) + '</p><ul>' + m.skills.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul></article>';
       }).join('') + '</div></div></section>';
+  }
+  function trustHTML() {
+    var revs = SITE.reviews.filter(function (r) { return r.quote || PREVIEW; });
+    var creds = [ph(SITE.legalName, 'Legal business name'), ph(SITE.insurance, 'Insurance you carry')].concat(SITE.certs.length ? SITE.certs.map(esc) : [ph('', 'Certifications your team holds')]).filter(Boolean);
+    var link = SITE.reviewsUrl ? '<a class="link" href="' + esc(SITE.reviewsUrl) + '" target="_blank" rel="noopener">Read our Google reviews →</a>' : ph('', 'Google reviews link');
+    if (!revs.length && !creds.length && !link) return '';
+    return '<section><div class="wrap"><div class="sec-head"><div><h2>' + (revs.length ? 'What customers say' : 'Who you\'re hiring') + '</h2></div>' + link + '</div>' +
+      (revs.length ? '<div class="revs">' + revs.map(function (r) { return '<blockquote class="rev"><p>' + ph(r.quote, 'Real customer review') + '</p><footer><b>' + ph(r.name, 'Customer name') + '</b>' + [ph(r.town, 'Town'), ph(r.job, 'What we did')].filter(Boolean).join(' · ') + '</footer></blockquote>'; }).join('') + '</div>' : '') +
+      (creds.length ? '<ul class="creds">' + creds.map(function (c) { return '<li>' + icon('check') + '<span>' + c + '</span></li>'; }).join('') + '</ul>' : '') + '</div></section>';
+  }
+  function legalPage(title, lead, parts) {
+    return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs([[title]]) + '<h1>' + esc(title) + '</h1><p class="lead">' + esc(lead) + '</p></div></div></div>' +
+      '<section><div class="wrap"><div class="legal">' + parts.map(function (p) { return '<div><h2>' + esc(p[0]) + '</h2>' + p[1] + '</div>'; }).join('') + '</div></div></section>';
+  }
+  function bullets(list) { return '<ul>' + list.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; }
+  function safetyView() {
+    return legalPage('How to know it\'s really us', 'Fake tech support is a common scam. Here is how we work, so you can tell the difference.', [
+      ['What we never do', bullets(['Call you out of the blue about a virus or a problem with your computer', 'Ask for gift cards, wire transfers or cryptocurrency', 'Ask for your bank password or a sign-in code by phone, text or email', 'Connect to your computer without you there to approve it'])],
+      ['How a remote session works', bullets(['You contact us first, and we agree on the problem and the price', 'We send you a link, and nothing happens until you approve it', 'You watch everything on your own screen', 'You can end the session at any time']) + (SITE.remoteTool || PREVIEW ? '<p style="margin-top:10px">The remote support program we use is ' + ph(SITE.remoteTool, 'Remote support program') + '.</p>' : '')],
+      ['Not sure it\'s us?', '<p>Hang up and call the number on this website: <a class="num" href="' + TEL + '">' + esc(PHONE) + '</a>. We won\'t mind.</p>'],
+      ['Already let a scammer in?', '<p>Turn the computer off, then call your bank using the number on the back of your card. After that, <a href="#help-scam-popups">see how we help after a scam</a>.</p>']
+    ]);
+  }
+  /* DRAFT: check every line against what you really do, then set SITE.privacyReviewed. */
+  function privacyView() {
+    return (SITE.privacyReviewed ? '' : '<div class="ph-bar"><div class="wrap"><b>Draft.</b> Hidden from the public site until you check it and set privacyReviewed. Have a lawyer look at it if you can.</div></div>') +
+      legalPage('Privacy policy', 'What we collect, why, and what we do with it.', [
+        ['Who we are', '<p>' + (ph(SITE.legalName, 'Legal business name') || 'Whole Stack Tech') + ', Royal Oak, Michigan. Last updated ' + ph(SITE.privacyReviewed, 'Date') + '.</p>'],
+        ['What you send us', '<p>When you use a form, we receive your name, your phone number or email, and what you tell us about the problem. Business forms also ask for your company and its size. We use this to reply, quote and do the work.</p>'],
+        ['Your files and devices', '<p>We only open what we need to fix the problem you asked about. If we need to copy files to protect them, we tell you first. We keep those copies for ' + ph('', 'How long you keep customer backups') + ' and then delete them.</p>'],
+        ['Who else sees it', '<p>We don\'t sell your information. These companies process it for us: ' + ph('', 'Form service, email host, billing, remote support program') + '.</p>'],
+        ['This website', '<p>The site remembers whether you last viewed home or business help, using storage in your own browser. It loads fonts from Google, which receives your IP address. ' + ph('', 'Describe any analytics or ad tracking you add') + '</p>'],
+        ['Seeing or deleting your information', '<p>Email <a href="mailto:' + esc(SITE.email) + '">' + esc(SITE.email) + '</a> and we\'ll show you what we have or delete it, apart from records we must keep by law.</p>']
+      ]);
   }
   function statsHTML() {
     return '<div class="stats"><div class="wrap"><dl>' +
       '<div><dt>7–25</dt><dd>years of experience each</dd></div>' +
       '<div><dt>' + (Math.floor(TOPICS.length / 10) * 10) + '+</dt><dd>things we fix and set up</dd></div>' +
       '<div><dt>1</dt><dd>number for home and work</dd></div>' +
-      '<div><dt>&lt;1 hr</dt><dd>reply during business hours</dd></div>' +
+      '<div><dt>Same day</dt><dd>reply on business days</dd></div>' +
     '</dl></div></div>';
   }
   var KNOWN = ['Microsoft 365', 'Windows Server', 'Active Directory', 'Intune', 'Azure', 'Google Workspace', 'macOS', 'iPhone & iPad', 'Android', 'Chromebook', 'UniFi', 'Meraki', 'Fortinet', 'SonicWall', 'Synology', 'Veeam', 'Datto', 'SentinelOne', 'Huntress', 'Hyper-V', 'VMware', 'Epicor', 'Plex', 'QuickBooks', 'Dentrix', 'Eaglesoft', 'Clio', 'Toast', 'Square', 'Procore', 'Copilot', 'Power Automate', 'eero', 'Xfinity', 'Starlink'];
   function marqueeHTML() {
     var row = KNOWN.map(function (k) { return '<span>' + esc(k) + '</span>'; }).join('');
-    return '<div class="marquee" aria-label="Software and gear we work with"><p class="mq-label">Software and gear we work on every week</p><div class="mq-track"><div class="mq-row">' + row + '</div><div class="mq-row" aria-hidden="true">' + row + '</div></div></div>';
+    return '<div class="marquee" aria-label="Software and gear we work with"><p class="mq-label">Software and gear we work with</p><div class="mq-track"><div class="mq-row">' + row + '</div><div class="mq-row" aria-hidden="true">' + row + '</div></div></div>';
   }
   function compareHTML() {
     var rows = [
@@ -3677,10 +3763,10 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
 
   /* ================= MAJOR PROJECTS (business, high-ticket) ================= */
   var PROJ = {
-    servers: { title: "Server replacement & cloud moves", time: "2–6 weeks", sum: "Replace aging Server 2012 and 2016 machines with new hardware, Azure, or a mix of both, without losing a day of work.",
+    servers: { title: "Server replacement & cloud moves", time: "2–6 weeks", sum: "Replace aging Server 2012 and 2016 machines with new hardware, Azure, or a mix of both, with the switchover done after hours.",
       deliver: ["Design plan with options and real costs", "New server or cloud environment built alongside the old one", "Data, apps and logins moved after hours", "Backups set up and a test restore proven", "Runbook and documentation you own", "Old server kept as a fallback, then wiped"] },
     m365: { title: "Microsoft 365 & cloud migrations", time: "1–4 weeks", sum: "Move email, files and user accounts off old servers, Google Workspace, GoDaddy or another Microsoft tenant.",
-      deliver: ["Migration plan and cutover schedule", "Mailboxes, calendars and files moved with nothing lost", "Permissions mapped to how your teams work", "Two-step sign-in and security baselines turned on", "Quick-start guides for staff", "On-site help the first morning after cutover"] },
+      deliver: ["Migration plan and cutover schedule", "Mailboxes, calendars and files moved and checked", "Permissions mapped to how your teams work", "Two-step sign-in and security baselines turned on", "Quick-start guides for staff", "On-site help the first morning after cutover"] },
     ai: { title: "AI & workflow automation", time: "2–8 weeks", sum: "Turn the retyping, copying and report-building your team does every day into automations that run on their own.",
       deliver: ["Map of the process being automated", "File permissions cleaned up before AI goes live", "Automations built, tested and approved by your team", "A one-page write-up and off switch for each workflow", "Copilot rollout and hands-on training", "30 days of tuning after go-live"] },
     network: { title: "Network & Wi-Fi buildouts", time: "1–4 weeks", sum: "New offices, plant floors and warehouses wired, covered and secured, or an existing network rebuilt properly.",
@@ -3693,7 +3779,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     ["Discovery call", "We learn what you have, what isn't working and what a good result looks like. Free."],
     ["Site review", "We look at the systems in person and write down what we find."],
     ["Written plan and fixed price", "Scope, timeline, deliverables and one fixed price. If we underestimated, that's on us."],
-    ["Build and cutover", "We build alongside what you have and switch over after hours, so work doesn't stop."],
+    ["Build and cutover", "We build alongside what you have and switch over after hours to limit disruption."],
     ["Hand-off and support", "Documentation, training and 30 days of follow-up support included."]
   ];
   function projCards(withExtra, ids) {
@@ -3702,7 +3788,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       var p = PROJ[id];
       return '<a class="proj" href="#biz-' + id + '"><span class="proj-img" aria-hidden="true">' + figSVG(id, 'wide') + '</span><div class="proj-top"><h3>' + esc(p.title) + '</h3><span class="proj-time">' + icon('clock') + 'Typically ' + esc(p.time) + '</span></div><p>' + esc(p.sum) + '</p><ul>' +
         p.deliver.slice(0, 3).map(function (d) { return '<li>' + icon('check') + '<span>' + esc(d) + '</span></li>'; }).join('') + '</ul><span class="proj-go">Project details ' + icon('arrow') + '</span></a>';
-    }).join('') + (withExtra ? '<a class="proj proj-other" href="#assessment" data-topic="Something else"><div class="proj-top"><h3>Something bigger or stranger?</h3></div><p>Office moves, acquisitions, a new location, a vendor that left you stranded, or a system nobody understands anymore. We have probably done it.</p><span class="proj-go">Tell us about it ' + icon('arrow') + '</span><svg class="po-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32.0 32.0" width="32.0" height="32.0"><path d="M2.60 19.95L16.00 27.70L16.00 31.40L2.60 23.65Z" fill="#6CCB98"/><path d="M16.00 27.70L29.40 19.95L29.40 23.65L16.00 31.40Z" fill="#47A577"/><path d="M16.00 12.20L29.40 19.95L16.00 27.70L2.60 19.95Z" fill="#8AD9B0"/><path d="M2.60 15.25L16.00 23.00L16.00 26.70L2.60 18.95Z" fill="#3D86D9"/><path d="M16.00 23.00L29.40 15.25L29.40 18.95L16.00 26.70Z" fill="#2A6BB8"/><path d="M16.00 7.50L29.40 15.25L16.00 23.00L2.60 15.25Z" fill="#5B9BE3"/><path class="wst-sh" d="M16.00 9.21L26.45 15.25L16.00 21.30L5.55 15.25Z" fill="#0E3C6E" opacity=".28"/><path d="M2.60 8.35L16.00 16.10L16.00 19.80L2.60 12.05Z" fill="#F2C94C"/><path d="M16.00 16.10L29.40 8.35L29.40 12.05L16.00 19.80Z" fill="#D9AD2D"/><path d="M16.00 0.60L29.40 8.35L16.00 16.10L2.60 8.35Z" fill="#F8D978"/></svg></a>' : '') + '</div>';
+    }).join('') + (withExtra ? '<a class="proj proj-other" href="#assessment" data-topic="Something else"><div class="proj-top"><h3>Something bigger or stranger?</h3></div><p>Office moves, acquisitions, a new location, a vendor that left you stranded, or a system nobody understands anymore. We\'ll tell you honestly whether we can help.</p><span class="proj-go">Tell us about it ' + icon('arrow') + '</span><svg class="po-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32.0 32.0" width="32.0" height="32.0"><path d="M2.60 19.95L16.00 27.70L16.00 31.40L2.60 23.65Z" fill="#6CCB98"/><path d="M16.00 27.70L29.40 19.95L29.40 23.65L16.00 31.40Z" fill="#47A577"/><path d="M16.00 12.20L29.40 19.95L16.00 27.70L2.60 19.95Z" fill="#8AD9B0"/><path d="M2.60 15.25L16.00 23.00L16.00 26.70L2.60 18.95Z" fill="#3D86D9"/><path d="M16.00 23.00L29.40 15.25L29.40 18.95L16.00 26.70Z" fill="#2A6BB8"/><path d="M16.00 7.50L29.40 15.25L16.00 23.00L2.60 15.25Z" fill="#5B9BE3"/><path class="wst-sh" d="M16.00 9.21L26.45 15.25L16.00 21.30L5.55 15.25Z" fill="#0E3C6E" opacity=".28"/><path d="M2.60 8.35L16.00 16.10L16.00 19.80L2.60 12.05Z" fill="#F2C94C"/><path d="M16.00 16.10L29.40 8.35L29.40 12.05L16.00 19.80Z" fill="#D9AD2D"/><path d="M16.00 0.60L29.40 8.35L16.00 16.10L2.60 8.35Z" fill="#F8D978"/></svg></a>' : '') + '</div>';
   }
   function projSteps() {
     return '<ol class="psteps">' + PROJ_STEPS.map(function (s, i) { return '<li><span class="pn">' + (i + 1) + '</span><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></li>'; }).join('') + '</ol>';
@@ -3719,7 +3805,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     return '<section class="vig-sec"><div class="wrap vig">' +
       '<div class="vig-copy"><span class="side-tag">How a remote fix works</span><h2>Most home problems are solved in one short call</h2>' +
       '<p>You call or text, we send a secure link, and you watch us fix it on your own screen. No driving anywhere, no leaving your computer at a store for a week.</p>' +
-      '<ul>' + ['You see everything we do, and can stop it any time', 'We explain what went wrong in plain English', 'If it needs hands, we schedule a house call'].map(function (x) { return '<li>' + icon('check') + '<span>' + x + '</span></li>'; }).join('') + '</ul>' +
+      '<ul>' + ['You see everything we do, and can stop it any time', 'We explain what went wrong in plain English', 'If it needs hands, we schedule a house call'].map(function (x) { return '<li>' + icon('check') + '<span>' + x + '</span></li>'; }).join('') + '</ul>' + '<p><a class="link" href="#safety">How to know it\'s really us →</a></p>' +
       '<a class="btn" href="#home-help">Get help now</a></div>' +
       '<div class="vig-stage"><div class="vig-bg" aria-hidden="true">' + figSVG('devices', true).replace(/viewBox="[^"]+"/, 'viewBox="0 60 330 340"') + '</div>' +
       '<figure class="vig-win" aria-label="Example of a remote support session"><div class="vig-bar"><i></i><i></i><i></i><span>Remote session</span></div><div class="vig-body">' +
@@ -4022,7 +4108,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
      ["Annual training doesn't stick", "A once-a-year video is forgotten by February."],
      ["Attacks keep changing", "AI-written phishing is more convincing than ever."]],
     ["How many staff have email accounts?", "Have you had a phishing incident?", "Do auditors, insurers or customers require training records?"]);
-  X('ransomware-recovery', 'Response starts within the hour',
+  X('ransomware-recovery', 'We start as soon as you reach us',
     [["Stolen passwords", "Most incidents start with a compromised login, often without two-step sign-in."],
      ["Unpatched systems", "Old servers and remote desktop exposed to the internet."],
      ["Backups within reach", "Attackers look for backups and encrypt or delete them first."]],
@@ -4265,7 +4351,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       ['Typical time', tp.time || (home ? 'Usually same day' : 'Depends on scope')],
       ['Where', home ? 'Remote or at your house' : 'On-site and remote'],
       ['Pricing', home ? 'Flat price, told up front' : (PROJ[c.id] ? 'Fixed-price project' : 'Monthly plan or fixed quote')],
-      ['Reply', 'Within one business hour']
+      ['Reply', REPLY_CAP]
     ];
     var head = '<div class="page-head topic-head"><div class="wrap' + (FIG[tp.cat] ? ' has-img' : '') + '"><div class="main">' + crumbs(crumbList) + '<span class="side-tag">' + esc(c.nav) + '</span><h1>' + esc(tp.name) + '</h1><p class="lead">' + esc(tp.lead) + '</p><div class="acts"><a class="btn" href="' + ctaHref + '" data-topic="' + esc(home ? c.name : (PROJ[c.id] ? PROJ[c.id].title : c.name)) + '">' + ctaText + '</a><a class="tel num" href="' + TEL + '">' + icon('phone') + PHONE + '</a></div></div>' + (FIG[tp.cat] ? '<div class="th-img" aria-hidden="true">' + figSVG(tp.cat, true) + '</div>' : '') + '</div>' +
       '<div class="wrap"><dl class="facts">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl></div></div>';
@@ -4276,7 +4362,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       (tp.more ? '<section class="art-sec"><div class="callout ' + (home ? 'try' : 'ask') + '"><h2>' + (home ? 'Try this first' : 'What we\'ll ask you') + '</h2><ol>' + tp.more.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ol><p class="callout-foot">' + (home ? 'Still stuck? That\'s what we\'re here for. Call or send a note.' : 'Rough answers are fine. Having them handy makes the first conversation faster.') + '</p></div></section>' : '') +
       '<section class="art-sec"><h2>What we do</h2><ul class="ticks">' + tp.does.map(function (x) { return '<li>' + icon('check') + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul></section>' +
       (FIG[tp.cat] ? '<section class="art-sec"><h2>What it looks like</h2>' + figHTML(tp.cat) + '</section>' : '') +
-      '<section class="art-sec"><h2>A typical job</h2><blockquote class="story-q"><p>' + esc(tp.ex) + '</p><footer>An example of the kind of work we do. Every job is a little different.</footer></blockquote></section>' +
+      '<section class="art-sec"><h2>An example job</h2><blockquote class="story-q"><p>' + esc(tp.ex) + '</p><footer>A made-up example of the kind of work we do, not a specific customer.</footer></blockquote></section>' +
       '<section class="art-sec"><h2>Questions</h2>' + qa(tp.faq) + '</section>' +
     '</div>';
 
@@ -4292,7 +4378,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     var home = side === 'home', cats = home ? HOME : BIZ;
     var list = TOPICS.filter(function (x) { return x.side === side; });
     return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs(home ? [['Home help', '#home'], ['Everything we fix']] : [['Business IT', '#business'], ['Everything we do']]) +
-      '<h1>' + (home ? 'Everything we fix at home' : 'Everything we do for businesses') + '</h1><p class="lead">' + list.length + ' ' + (home ? 'things people call us about most, each with its own page. Don\'t see yours? Call anyway.' : 'services and projects, each with its own page. Don\'t see what you need? Ask us.') + '</p>' +
+      '<h1>' + (home ? 'Everything we fix at home' : 'Everything we do for businesses') + '</h1><p class="lead">' + list.length + ' ' + (home ? 'things we can help with, each with its own page. Don\'t see yours? Call anyway.' : 'services and projects, each with its own page. Don\'t see what you need? Ask us.') + '</p>' +
       '<div class="hub-search tsearch"><svg class="ico"><use href="#i-search"/></svg><input id="t-q" type="search" autocomplete="off" placeholder="' + (home ? 'Search: printer, Wi-Fi, virus, iPhone…' : 'Search: CMMC, firewall, Copilot, backup…') + '" aria-label="Search topics"></div></div>' +
         '<div class="ab-collage" aria-hidden="true">' + (home ? ['repair', 'wifi', 'scams'] : ['servers', 'm365', 'security']).map(function (id, k) { return '<div class="abc abc' + (k + 1) + '">' + figSVG(id, true) + '</div>'; }).join('') + '</div></div></div>' +
       '<section><div class="wrap">' + cats.map(function (c) {
@@ -4354,12 +4440,12 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
   }
   V.chooser = function () {
     var homeRows = HOME.map(function (s) {
-      var pop = ['repair', 'scams', 'wifi', 'setup'].indexOf(s.id) > -1 ? '<span class="lx-flag">Popular</span>' : '';
+      var pop = ['repair', 'scams', 'wifi', 'setup'].indexOf(s.id) > -1 ? '<span class="lx-flag">Common</span>' : '';
       return lrow('#home-' + s.id, s.name, s.short, pop, (s.name + ' ' + s.short + ' ' + s.lead + ' ' + s.included.join(' ') + ' ' + s.menu.map(function (m) { return m[0]; }).join(' ') + ' ' + topicsIn('home', s.id).map(function (x) { return x.name + ' ' + x.short; }).join(' ')).toLowerCase(), s.id, 'home');
     }).join('');
     var bizRows = BIZ_GROUPS.map(function (g) {
       return '<div class="lgroup"><p class="lgroup-h">' + g[0] + '<span>' + g[1] + '</span></p>' + g[2].map(function (id) {
-        var s = B[id], tag = s.tag === 'urgent' ? '<span class="lx-flag dl">Deadline Jan 2027</span>' : s.tag === 'pop' ? '<span class="lx-flag">Popular</span>' : '';
+        var s = B[id], tag = s.tag === 'urgent' ? '<span class="lx-flag dl">Deadline Jan 2027</span>' : s.tag === 'pop' ? '<span class="lx-flag">Common</span>' : '';
         return lrow('#biz-' + id, PROJ[id] ? PROJ[id].title : s.name, s.short, tag, (s.name + ' ' + s.short + ' ' + s.lead + ' ' + s.included.join(' ') + (PROJ[id] ? ' ' + PROJ[id].title + ' ' + PROJ[id].sum : '') + ' ' + topicsIn('biz', id).map(function (x) { return x.name + ' ' + x.short; }).join(' ')).toLowerCase(), id, 'biz');
       }).join('') + '</div>';
     }).join('');
@@ -4370,7 +4456,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
           '<p class="xlede">From a laptop that won\'t start to a full server migration. A local team of experienced technicians, each with 7 to 25 years in the field.</p>' +
           '<div class="xcta"><a class="btn xbtn-home" href="#home">Help at home</a><a class="btn xbtn-biz" href="#business">IT for my business</a></div>' +
           '<a class="xphone num" href="' + TEL + '">' + icon('phone') + 'Or call ' + PHONE + '</a>' +
-          '<dl class="xstats"><div><dt>7–25</dt><dd>years experience each</dd></div><div><dt>' + (Math.floor(TOPICS.length / 10) * 10) + '+</dt><dd>services</dd></div><div><dt>&lt;1 hr</dt><dd>reply time</dd></div></dl>' +
+          '<dl class="xstats"><div><dt>7–25</dt><dd>years experience each</dd></div><div><dt>' + (Math.floor(TOPICS.length / 10) * 10) + '+</dt><dd>services</dd></div><div><dt>Same day</dt><dd>reply on business days</dd></div></dl>' +
         '</div>' +
         '<div class="xhero-art">' + document.getElementById('tpl-scene').innerHTML + '</div>' +
       '</div></div>' +
@@ -4394,26 +4480,26 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
         '</div>' +
         '<div class="hub-empty" id="hub-empty" hidden><h3>We probably still do it.</h3><p>Not everything fits in a list. Call ' + PHONE + ' or <a href="#contact">send us a note</a> and we\'ll tell you straight.</p></div>' +
       '</div></section>' +
-      '<section class="soft"><div class="wrap"><div class="sec-head"><div><h2>Who we work with</h2><p>Each group has its own page with the problems we see, how we help and real examples.</p></div></div>' +
+      '<section class="soft"><div class="wrap"><div class="sec-head"><div><h2>Who we work with</h2><p>Each group has its own page with the problems we see, how we help and example scenarios.</p></div></div>' +
         '<div class="dir"><div><p class="lgroup-h">At home<span>' + HA.length + ' groups</span></p><div class="dir-links">' + HA.map(function (c) { return '<a href="#athome-' + c.id + '"><span class="dl-ico">' + icon(NICON[c.id] || 'case') + '</span><span><b>' + esc(c.name) + '</b><small>' + esc(c.blurb) + '</small></span></a>'; }).join('') + '</div></div>' +
         '<div><p class="lgroup-h">Businesses and organizations<span>' + IND.length + ' industries</span></p><div class="dir-links two">' + IND.map(function (c) { return '<a href="#industry-' + c.id + '"><span class="dl-ico">' + icon(NICON[c.id] || 'case') + '</span><span><b>' + esc(c.name) + '</b><small>' + esc(c.blurb) + '</small></span></a>'; }).join('') + '</div></div></div>' +
       '</div></section>' +
       '<section class="work"><div class="wrap"><div class="sec-head"><div><h2>What the work looks like</h2><p>Every service page has a drawing like these, with notes on what we actually do.</p></div></div><div class="work-grid">' +
         [['home-wifi', 'wifi', 'Home'], ['biz-m365', 'm365', 'Business'], ['home-scams', 'scams', 'Home'], ['biz-ai', 'ai', 'Business']].map(function (w) { return '<a class="work-card" href="#' + w[0] + '"><div class="work-img">' + figSVG(w[1]) + '</div><div class="work-meta"><span class="side-tag">' + w[2] + '</span><h3>' + esc(FIG[w[1]].title) + '</h3><span class="work-go">' + icon('arrow') + '</span></div></a>'; }).join('') +
       '</div></div></section>' +
-      vignetteHTML() + teamHTML('') + '<section style="padding-block:40px"><div class="wrap">' + marqueeHTML() + '</div></section>' +
+      vignetteHTML() + teamHTML('') + trustHTML() + '<section style="padding-block:40px"><div class="wrap">' + marqueeHTML() + '</div></section>' +
       '<div class="chooser-foot"><span><b>' + PHONE + '</b></span><span>Mon–Fri 7am–7pm · Sat 9am–2pm</span><span>Based in Royal Oak, serving all of Oakland County</span></div>';
   };
 
   V.contact = function () {
-    var reach = [['phone', 'Call or text', PHONE, 'Mon–Fri 7am–7pm · Sat 9am–2pm', TEL], ['doc', 'Email', 'help@wholestacktech.com', 'We reply within one business hour', 'mailto:help@wholestacktech.com'], ['pin', 'Where we go', 'All of Oakland County', 'Plus nearby Macomb and Wayne', '#about']];
-    return '<div class="page-head"><div class="wrap ct-head"><div class="main">' + crumbs([['Contact us']]) + '<h1>Contact us</h1><p class="lead">Call, text or send the form that fits. A technician reads every message, and we reply within one business hour.</p></div>' +
+    var reach = [['phone', 'Call or text', PHONE, 'Mon–Fri 7am–7pm · Sat 9am–2pm', TEL], ['doc', 'Email', SITE.email, 'We reply ' + REPLY, 'mailto:' + SITE.email], ['pin', 'Where we go', 'All of Oakland County', 'Plus nearby Macomb and Wayne', '#about']];
+    return '<div class="page-head"><div class="wrap ct-head"><div class="main">' + crumbs([['Contact us']]) + '<h1>Contact us</h1><p class="lead">Call, text or send the form that fits. A technician reads every message, and we reply ' + esc(REPLY) + '.</p></div>' +
         '<div class="ct-reach">' + reach.map(function (r) { return '<a class="ct-r" href="' + r[4] + '"><span class="ct-ico">' + icon(r[0]) + '</span><span><small>' + r[1] + '</small><b>' + esc(r[2]) + '</b><em>' + esc(r[3]) + '</em></span></a>'; }).join('') + '</div></div></div>' +
       '<section><div class="wrap"><div class="contact2">' +
         '<div><p class="lgroup-h" style="margin-bottom:12px">Help at home<span>Computers, Wi-Fi, scams, phones</span></p>' + homeForm('hfc', false) + '</div>' +
         '<div><p class="lgroup-h" style="margin-bottom:12px">Business IT<span>Ongoing support or a project</span></p>' + bizForm('bfc') + '</div>' +
       '</div>' +
-      '<ol class="ct-next">' + [['We read it', 'A technician, not a bot, reads what you wrote.'], ['We call you back', 'Within one business hour, usually much sooner.'], ['You hear the price', 'Before we touch anything. No surprises.']].map(function (s, i) { return '<li><span>' + (i + 1) + '</span><div><b>' + s[0] + '</b><p>' + s[1] + '</p></div></li>'; }).join('') + '</ol>' +
+      '<ol class="ct-next">' + [['We read it', 'A technician, not a bot, reads what you wrote.'], ['We call you back', REPLY_CAP + '.'], ['You hear the price', 'Before we touch anything. No surprises.']].map(function (s, i) { return '<li><span>' + (i + 1) + '</span><div><b>' + s[0] + '</b><p>' + s[1] + '</p></div></li>'; }).join('') + '</ol>' +
       '</div></section>';
   };
 
@@ -4433,9 +4519,9 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       '<section><div class="wrap"><div class="sec-head"><div><h2>What we fix at home</h2></div><a class="link" href="#home-topics">All ' + TOPICS.filter(function (x) { return x.side === 'home'; }).length + ' topics →</a></div>' +
         '<div class="cat-grid">' + HOME.map(function (s) { return catCard('home', s); }).join('') + '</div>' +
       '</div></section>' +
-      '<section class="soft"><div class="wrap"><div class="sec-head"><div><h2>Most requested home jobs</h2><p>Every one has a flat price you hear before we start. No surprise bills.</p></div><a class="link" href="#home-prices">See the price list →</a></div>' +
+      '<section class="soft"><div class="wrap"><div class="sec-head"><div><h2>Common home jobs</h2><p>Every one has a flat price you hear before we start. No surprise bills.</p></div><a class="link" href="#home-prices">See the price list →</a></div>' +
         '<div class="board">' + popular.map(function (p) { return jobRow(H[p[0]].menu[p[1]], '#home-' + p[0]); }).join('') + '</div></div></section>' +
-      vignetteHTML() + teamHTML('home') +
+      vignetteHTML() + teamHTML('home') + trustHTML() +
       '<section><div class="wrap"><div class="sec-head"><div><h2>Who we help at home</h2></div><a class="link" href="#athome">All home pages →</a></div><div class="niche-index four">' +
         HA.map(function (c) { return niCard(c, '#athome-' + c.id) + '<h3>' + esc(c.name) + '</h3><p>' + esc(c.blurb) + '</p><span class="ni-go">Learn more ' + icon('arrow') + '</span></a>'; }).join('') +
       '</div></div></section>' +
@@ -4466,12 +4552,12 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
   function homeService(s) {
     var topics = topicsIn('home', s.id);
     var head = '<div class="page-head topic-head"><div class="wrap"><div class="main">' + crumbs([['Home help', '#home'], [s.nav]]) + '<span class="side-tag">Home help</span><h1>' + esc(s.name) + '</h1><p class="lead">' + esc(s.lead) + '</p><div class="acts"><a class="btn" href="#home-help" data-topic="' + esc(s.name) + '">Get help</a><a class="tel num" href="' + TEL + '">' + icon('phone') + PHONE + '</a></div></div></div>' +
-      factsStrip([['Where', 'Remote or at your house'], ['Pricing', 'Flat price, told up front'], ['No fix, no fee', 'If we can\'t fix it, you don\'t pay'], ['Reply', 'Within one business hour']]) + '</div>';
+      factsStrip([['Where', 'Remote or at your house'], ['Pricing', 'Flat price, told up front'], ['No fix, no fee', 'If we can\'t fix it, you don\'t pay'], ['Reply', REPLY_CAP]]) + '</div>';
     var main = '<div class="art-main">' +
       '<section class="art-sec"><h2>What we actually do</h2>' + figHTML(s.id) + '</section>' +
       (topics.length ? '<section class="art-sec"><h2>What we help with</h2><p class="art-intro">Pick the one closest to your problem. Each page explains what\'s usually going on, what to try first and what we do.</p><div class="tgrid two">' + topics.map(function (x) { return '<a class="tcard" href="' + topicHref(x) + '"><b>' + esc(x.name) + '</b><small>' + esc(x.short) + '</small>' + icon('arrow') + '</a>'; }).join('') + '</div></section>' : '') +
       '<section class="art-sec"><h2>How it works</h2>' + homeFlow() + '</section>' +
-      '<section class="art-sec"><h2>A typical job</h2><blockquote class="story-q"><p>' + esc(s.job) + '</p><footer>An example of the kind of work we do. Every job is a little different.</footer></blockquote></section>' +
+      '<section class="art-sec"><h2>An example job</h2><blockquote class="story-q"><p>' + esc(s.job) + '</p><footer>A made-up example of the kind of work we do, not a specific customer.</footer></blockquote></section>' +
       '<section class="art-sec"><h2>Prices</h2><details class="price-fold"><summary><span><b>Flat and starting prices</b><small>Parts and equipment are extra and always approved by you first</small></span><span class="pf-btn">Show prices</span></summary><div class="board">' + s.menu.map(function (m) { return priceRow(m); }).join('') + '</div><p class="fine">No contract. If we can\'t fix it, you don\'t pay for the fix. <a href="#home-prices">All home prices</a></p></details></section>' +
       '<section class="art-sec"><h2>Questions</h2>' + qa(s.faq.concat(EXFAQ[s.id] || [])) + '</section>' +
     '</div>';
@@ -4494,16 +4580,16 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
         '<div class="hero-copy">' +
           '<span class="side-tag">Business IT</span>' +
           '<h1>Ongoing IT and major projects for Oakland County businesses</h1>' +
-          '<p class="lead lede">Day-to-day support for your team, and senior hands for the big jobs: server replacements, Microsoft 365 migrations, AI automation, network buildouts and compliance programs.</p>' +
-          '<ul class="checks-row">' + ['Senior technicians, 7 to 25 years each', 'Fixed-price projects, written scope', 'Work done after hours, no downtime', 'Documentation you own'].map(function (x) { return '<li>' + icon('check') + '<span>' + x + '</span></li>'; }).join('') + '</ul>' +
-          '<div class="hero-thumbs"><p>Most requested</p><div>' + ['servers', 'm365', 'ai', 'security'].map(function (id) { return '<a href="#biz-' + id + '"><span class="ht-img" aria-hidden="true">' + figSVG(id, true) + '</span><span class="ht-l">' + esc(PROJ[id] ? B[id].nav : B[id].nav) + '</span></a>'; }).join('') + '</div></div>' +
+          '<p class="lead lede">Day-to-day support for your team, Microsoft 365, and server replacements. One local team, with prices and scope in writing.</p>' +
+          '<ul class="checks-row">' + ['Senior technicians, 7 to 25 years each', 'Fixed-price projects, written scope', 'Cutovers done after hours', 'Documentation you own'].map(function (x) { return '<li>' + icon('check') + '<span>' + x + '</span></li>'; }).join('') + '</ul>' +
+          '<div class="hero-thumbs"><p>Where we focus</p><div>' + ['managed', 'm365', 'servers'].map(function (id) { return '<a href="#biz-' + id + '"><span class="ht-img" aria-hidden="true">' + figSVG(id, true) + '</span><span class="ht-l">' + esc(PROJ[id] ? B[id].nav : B[id].nav) + '</span></a>'; }).join('') + '</div></div>' +
         '</div>' + bizForm('bf1') +
       '</div></div>' + statsHTML() +
       '<section><div class="wrap"><div class="sec-head"><div><h2>Major projects</h2><p>Fixed-price work with a written scope, a timeline and a clear list of what you get at the end.</p></div><a class="link" href="#projects">All project details →</a></div>' +
         projCards(true) + '<div style="margin-top:20px">' + deadline() + '</div></div></section>' +
       '<section class="soft"><div class="wrap"><div class="sec-head"><div><h2>How projects run</h2><p>Every project follows the same five steps. Here\'s what that looks like for a typical server replacement.</p></div></div>' + timelineHTML() + '<div style="margin-top:28px">' + projSteps() + '</div></div></section>' +
       '<section><div class="wrap"><div class="sec-head"><div><h2>Ongoing support: managed IT</h2><p>For businesses that want one team accountable for everything, every day. One monthly price per person.</p></div><a class="link" href="#managed-it">Compare plans →</a></div>' + plansHTML() + '</div></section>' +
-      teamHTML('business') +
+      teamHTML('business') + trustHTML() +
       '<section class="soft"><div class="wrap"><div class="sec-head"><div><h2>Ongoing support and everything else</h2><p>The everyday side of business IT. Each one has its own page with the details.</p></div><a class="link" href="#business-topics">All ' + TOPICS.filter(function (x) { return x.side === 'biz'; }).length + ' services →</a></div>' +
         '<div class="cat-grid">' + BIZ.filter(function (s) { return !PROJ[s.id]; }).map(function (s) { return catCard('biz', s); }).join('') + '</div></div></section>' +
       '<section><div class="wrap"><div class="sec-head"><div><h2>Industries we serve</h2></div><a class="link" href="#industries">All industries →</a></div><div class="ind-grid">' +
@@ -4513,7 +4599,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       '</div></section>' +
       '<section><div class="wrap two"><div><div class="sec-head"><div><h2>Questions</h2></div></div>' + qa([
         ['How are projects priced?', 'One fixed price for the whole project, written down with the scope and timeline before we start. If we underestimated, that\'s on us.'],
-        ['Do we need a managed IT plan to hire you for a project?', 'No. Plenty of clients hire us for one project. Some stay on for support afterward, and that\'s up to you.'],
+        ['Do we need a managed IT plan to hire you for a project?', 'No. You can hire us for a single project. Support afterward is optional.'],
         ['Will the work disrupt our business?', 'Cutovers happen after hours or on weekends. We build new systems alongside the old ones so you can fall back if needed.'],
         ['How is managed IT priced?', 'One monthly price per person, based on your setup and the plan you pick. We quote it after a free assessment.'],
         ['Is there a long contract?', 'Month-to-month after the first 90 days, which gives us time to clean things up properly during onboarding.'],
@@ -4525,7 +4611,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
   };
 
   V['business-services'] = function () {
-    return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs([['Business IT', '#business'], ['Services']]) + '<h1>Business IT services</h1><p class="lead">Everything from the ground up: the cables and servers at the bottom, the email, files and AI your people use at the top. Most clients get it all through one managed IT plan.</p><div class="acts"><a class="btn" href="#assessment">Book a free assessment</a><a class="tel num" href="' + TEL + '">' + icon('phone') + PHONE + '</a></div></div>' +
+    return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs([['Business IT', '#business'], ['Services']]) + '<h1>Business IT services</h1><p class="lead">Everything from the ground up: the cables and servers at the bottom, the email, files and AI your people use at the top. You can get most of it through one managed IT plan.</p><div class="acts"><a class="btn" href="#assessment">Book a free assessment</a><a class="tel num" href="' + TEL + '">' + icon('phone') + PHONE + '</a></div></div>' +
       '<div class="stack-art">' + document.getElementById('tpl-stack').innerHTML + '</div></div></div>' +
       '<section><div class="wrap"><p class="group-label">Major projects</p><div class="biz-list">' + BIZ.filter(function (s) { return PROJ[s.id]; }).map(bizRow).join('') + '</div>' +
       '<p class="group-label">Ongoing support and more</p><div class="biz-list">' + BIZ.filter(function (s) { return !PROJ[s.id]; }).map(bizRow).join('') + '</div></div></section>' + ctaBiz();
@@ -4542,7 +4628,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       '<section><div class="wrap two"><div><div class="sec-head"><div><h2>Questions</h2></div></div>' + qa([
         ["Do you quote fixed prices?", "Yes. After the site review you get one fixed price for the scope we wrote down together."],
         ["Can the work happen outside business hours?", "Cutovers almost always happen evenings or weekends. Your team comes in to a working system."],
-        ["Do we need a managed IT plan?", "No. Many clients hire us for one project. Ongoing support is available if you want it."],
+        ["Do we need a managed IT plan?", "No. You can hire us for a single project. Ongoing support is available if you want it."],
         ["What if something goes wrong during cutover?", "We build new systems alongside the old ones and keep a fallback ready until everything is confirmed working."],
         ["How big a project can you take on?", "Our team of experienced technicians, each with 7 to 25 years, can handle most projects for businesses up to a few hundred people. If something is outside what we do well, we\'ll say so."]]) + '</div>' +
       '<div class="box"><h2>Server 2016 deadline</h2>' + deadline() + '</div></div></section>' + ctaBiz();
@@ -4552,8 +4638,8 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     var topics = topicsIn('biz', s.id), P = PROJ[s.id];
     var topicLabel = P ? P.title : (s.id === 'managed' ? 'Ongoing IT support (managed IT)' : s.name);
     var head = '<div class="page-head topic-head"><div class="wrap"><div class="main">' + crumbs([['Business IT', '#business'], ['Services', '#business-services'], [s.nav]]) + '<span class="side-tag">' + (P ? 'Major project' : 'Business IT') + '</span><h1>' + esc(P ? P.title : s.name) + '</h1><p class="lead">' + esc(s.lead) + '</p><div class="acts"><a class="btn" href="#assessment" data-topic="' + esc(topicLabel) + '">' + (P ? 'Discuss this project' : 'Talk to us') + '</a><a class="tel num" href="' + TEL + '">' + icon('phone') + PHONE + '</a></div></div></div>' +
-      factsStrip(P ? [['Typical timeline', P.time], ['Pricing', 'Fixed price, written scope'], ['Cutover', 'After hours, no downtime'], ['Follow-up', '30 days of support included']] :
-        [['Pricing', s.id === 'managed' || s.id === 'comanaged' ? 'Monthly, per person' : 'In a plan or quoted'], ['First step', 'Free assessment'], ['Contract', 'Month-to-month after 90 days'], ['Reply', 'Within one business hour']]) + '</div>';
+      factsStrip(P ? [['Typical timeline', P.time], ['Pricing', 'Fixed price, written scope'], ['Cutover', 'After hours, to limit downtime'], ['Follow-up', '30 days of support included']] :
+        [['Pricing', s.id === 'managed' || s.id === 'comanaged' ? 'Monthly, per person' : 'In a plan or quoted'], ['First step', 'Free assessment'], ['Contract', 'Month-to-month after 90 days'], ['Reply', REPLY_CAP]]) + '</div>';
     var main = '<div class="art-main">' +
       (s.id === 'servers' ? '<section class="art-sec">' + deadline() + '</section>' : '') +
       '<section class="art-sec"><h2>What we actually do</h2>' + figHTML(s.id) + '</section>' +
@@ -4562,7 +4648,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
            '<section class="art-sec"><h2>How the project runs</h2><div class="box-plain">' + projSteps() + '</div></section>' :
            '<section class="art-sec"><h2>Everything this covers</h2><ul class="ticks">' + s.included.map(function (d) { return '<li>' + icon('check') + '<span>' + esc(d) + '</span></li>'; }).join('') + '</ul></section>' +
            '<section class="art-sec"><h2>How it starts</h2>' + bizFlow() + '</section>') +
-      '<section class="art-sec"><h2>A typical job</h2><blockquote class="story-q"><p>' + esc(s.job) + '</p><footer>An example of the kind of work we do. Every job is a little different.</footer></blockquote></section>' +
+      '<section class="art-sec"><h2>An example job</h2><blockquote class="story-q"><p>' + esc(s.job) + '</p><footer>A made-up example of the kind of work we do, not a specific customer.</footer></blockquote></section>' +
       '<section class="art-sec"><h2>Questions</h2>' + qa(s.faq.concat(EXFAQ[s.id] || [])) + '</section>' +
     '</div>';
     var aside = '<aside class="art-side"><div class="side-sticky">' + sideCta(false) +
@@ -4596,14 +4682,14 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     return '<a class="ni nx" href="' + href + '"><span class="nx-img" aria-hidden="true">' + figSVG(NFIG[c.id] || 'managed', 'wide') + '<span class="nx-ico">' + icon(NICON[c.id] || 'case') + '</span></span>';
   }
   V.industries = function () {
-    return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs([['Business IT', '#business'], ['Industries']]) + '<h1>Industries we serve</h1><p class="lead">The basics are the same everywhere. The software, the rules you have to follow and what an hour of downtime costs are not. Each industry below has its own page with the problems we see, how we help and real examples.</p></div></div></div>' +
+    return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs([['Business IT', '#business'], ['Industries']]) + '<h1>Industries we serve</h1><p class="lead">The basics are the same everywhere. The software, the rules you have to follow and what an hour of downtime costs are not. Each industry below has its own page with the problems we see, how we help and example scenarios.</p></div></div></div>' +
       '<section><div class="wrap"><div class="niche-index">' + IND.map(function (c) {
         return niCard(c, '#industry-' + c.id) + '<h3>' + esc(c.name) + '</h3><p>' + esc(c.lead.split('. ')[0]) + '.</p><dl>' + c.glance.slice(1, 3).map(function (g) { return '<div><dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd></div>'; }).join('') + '</dl><span class="ni-go">See how we help ' + icon('arrow') + '</span></a>';
       }).join('') + '</div></div></section>' + ctaBiz();
   };
 
   V.athome = function () {
-    return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs([['Home help', '#home'], ['Who we help']]) + '<h1>Who we help at home</h1><p class="lead">Every household is different. Pick the one that sounds most like you to see the problems we fix most, real examples and answers to common questions.</p></div></div></div>' +
+    return '<div class="page-head"><div class="wrap"><div class="main">' + crumbs([['Home help', '#home'], ['Who we help']]) + '<h1>Who we help at home</h1><p class="lead">Every household is different. Pick the one that sounds most like you to see common problems, example scenarios and answers to common questions.</p></div></div></div>' +
       '<section><div class="wrap"><div class="niche-index four">' + HA.map(function (c) {
         return niCard(c, '#athome-' + c.id) + '<h3>' + esc(c.name) + '</h3><p>' + esc(c.lead.split('. ')[0]) + '.</p><dl>' + c.glance.slice(0, 2).map(function (g) { return '<div><dt>' + esc(g[0]) + '</dt><dd>' + esc(g[1]) + '</dd></div>'; }).join('') + '</dl><span class="ni-go">See how we help ' + icon('arrow') + '</span></a>';
       }).join('') + '</div></div></section>' + ctaHome();
@@ -4626,7 +4712,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       '<section class="art-sec"><h2>What we see most</h2><div class="causes">' + c.challenges.map(function (x) { return '<div class="cause"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></div>'; }).join('') + '</div></section>' +
       '<section class="art-sec"><h2>How we help</h2><div class="hg-flat">' + c.groups.map(function (g) { return '<div><h3>' + esc(g[0]) + '</h3><ul class="ticks">' + g[1].map(function (x) { return '<li>' + icon('check') + '<span>' + esc(x) + '</span></li>'; }).join('') + '</ul></div>'; }).join('') + '</div></section>' +
       '<section class="art-sec"><h2>' + (biz ? 'Projects and services ' + esc(lower) + ' use most' : 'Services you\'re likely to use') + '</h2><div class="tgrid two">' + svcCards.join('') + '</div></section>' +
-      '<section class="art-sec"><h2>Real-world examples</h2><div class="ex-list">' + c.examples.map(function (x) { return '<blockquote class="story-q"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></blockquote>'; }).join('') + '</div><p class="fine">Examples of the kind of work we do. Every job is a little different.</p></section>' +
+      '<section class="art-sec"><h2>Example scenarios</h2><div class="ex-list">' + c.examples.map(function (x) { return '<blockquote class="story-q"><h3>' + esc(x[0]) + '</h3><p>' + esc(x[1]) + '</p></blockquote>'; }).join('') + '</div><p class="fine">Made-up examples of the kind of work we do, not specific customers.</p></section>' +
       (c.rules ? '<section class="art-sec"><div class="callout rulesbox"><h2>' + icon('shield') + 'Rules you have to follow</h2><p>' + esc(c.rules) + '</p></div></section>' : '') +
       (c.sys ? '<section class="art-sec"><h2>Software and systems we know</h2><div class="tags">' + c.sys.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div></section>' : '') +
       '<section class="art-sec"><h2>Questions</h2>' + qa(c.faq) + '</section>' +
@@ -4634,7 +4720,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     var others = biz ? IND.filter(function (x) { return x.id !== c.id; }).map(function (x) { return '<a href="#industry-' + x.id + '">' + esc(x.short) + icon('arrow') + '</a>'; }) :
       HA.filter(function (x) { return x.id !== c.id; }).map(function (x) { return '<a href="#athome-' + x.id + '">' + esc(x.short) + icon('arrow') + '</a>'; });
     var aside = '<aside class="art-side"><div class="side-sticky">' + sideCta(!biz) +
-      (topicPicks.length ? '<div class="side-list"><h3>Popular topics</h3>' + topicPicks.slice(0, 6).map(function (x) { return '<a href="' + topicHref(x) + '">' + esc(x.name) + icon('arrow') + '</a>'; }).join('') + '</div>' : '') +
+      (topicPicks.length ? '<div class="side-list"><h3>Related topics</h3>' + topicPicks.slice(0, 6).map(function (x) { return '<a href="' + topicHref(x) + '">' + esc(x.name) + icon('arrow') + '</a>'; }).join('') + '</div>' : '') +
       '<div class="side-list"><h3>' + (biz ? 'Other industries' : 'Other people we help') + '</h3>' + others.join('') + '</div>' +
     '</div></aside>';
     return head + '<section class="art"><div class="wrap art-grid">' + main + aside + '</div></section>';
@@ -4662,7 +4748,7 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
         '<p>Most IT help covers one layer. A store fixes laptops, a cabling company runs wire, a software consultant sets up Microsoft 365. We cover all of it, which is why the slow email turns out to be the router and the \u201cbroken\u201d printer turns out to be the Wi-Fi.</p>' +
         '<p>That\u2019s what the logo is: three layers, with the top one being set in place.</p></div>' +
         '<figure class="name-fig">' + document.getElementById('tpl-exploded').innerHTML + '</figure></div></section>' +
-      statsHTML() + teamHTML('') +
+      statsHTML() + teamHTML('') + trustHTML() +
       '<section class="soft"><div class="wrap where"><div><h2>Where we go</h2><p class="where-p">On-site anywhere in Oakland County and nearby parts of Macomb and Wayne. Remote help works anywhere, so if you\'ve moved away, we can still help.</p><ul class="towns">' + towns.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
         '<figure class="where-map">' + document.getElementById('tpl-map').innerHTML + '<figcaption>Based in Royal Oak. House calls across the county.</figcaption></figure></div></section>';
   };
@@ -4686,6 +4772,8 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
     if (h.indexOf('it-') === 0 && TP[h.slice(3)] && TP[h.slice(3)].side === 'biz') return { mode: 'business', html: topicView(TP[h.slice(3)]), key: 'topic' };
     if (h.indexOf('athome-') === 0 && A[h.slice(7)]) return { mode: 'home', html: nicheView(A[h.slice(7)], 'home'), key: 'athome-x' };
     if (h === 'about') return { mode: null, html: V.about(), key: 'about' };
+    if (h === 'safety') return { mode: null, html: safetyView(), key: 'safety' };
+    if (h === 'privacy' && (PREVIEW || SITE.privacyReviewed)) return { mode: null, html: privacyView(), key: 'privacy' };
     if (h === 'contact') return { mode: null, html: V.contact(), key: 'contact' };
     return { mode: null, html: V.chooser(), key: '' };
   }
@@ -4817,8 +4905,17 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var name = document.getElementById(id + '-name').value.trim(), contact = document.getElementById(id + '-phone').value.trim(), err = form.querySelector('.form-err');
-        if (!name || !contact) { err.hidden = false; return; }
-        form.innerHTML = '<div class="form-done">Thanks, ' + esc(name.split(' ')[0]) + '. ' + (form.dataset.form === 'business' ? 'On the live site this goes to our team and we call you to schedule the assessment.' : 'On the live site this goes straight to our phones and we call you back within the hour.') + ' This preview doesn\'t send anything yet.</div>';
+        var btn = form.querySelector('button[type=submit]');
+        function fail(msg) { err.textContent = msg; err.hidden = false; btn.disabled = false; }
+        if (!name || !contact) { fail('Add your name and a phone number or email.'); return; }
+        if (!SITE.formEndpoint) { fail('This form isn\'t switched on yet, so nothing was sent. Please call ' + PHONE + '.'); return; }
+        var data = { form: form.dataset.form, page: location.hash || '#' };
+        form.querySelectorAll('input, select, textarea').forEach(function (el) { data[el.id.slice(id.length + 1)] = el.value.trim(); });
+        err.hidden = true; btn.disabled = true;
+        fetch(SITE.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }).then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          form.innerHTML = '<div class="form-done" role="status">Thanks, ' + esc(name.split(' ')[0]) + '. We got your message and will reply ' + esc(REPLY) + '.</div>';
+        }).catch(function () { fail('That didn\'t go through. Please try again or call ' + PHONE + '.'); });
       });
     });
     pendingTopic = null;
@@ -4831,6 +4928,15 @@ body[data-mode="home"] .nx-ico { color: #2D7A50; }
 
   document.getElementById('foot-home').innerHTML = '<li><a href="#home">Home help</a></li><li><a href="#home-topics">Everything we fix</a></li><li><a href="#athome">Who we help at home</a></li><li><a href="#home-prices">Prices</a></li>' + HOME.slice(0, 6).map(function (s) { return '<li><a href="#home-' + s.id + '">' + esc(s.nav) + '</a></li>'; }).join('');
   document.getElementById('foot-biz').innerHTML = '<li><a href="#business">Business IT</a></li><li><a href="#business-topics">Everything we do</a></li><li><a href="#projects">Major projects</a></li><li><a href="#managed-it">Managed IT plans</a></li><li><a href="#industries">Industries</a></li>' + BIZ.slice(1, 7).map(function (s) { return '<li><a href="#biz-' + s.id + '">' + esc(s.nav) + '</a></li>'; }).join('');
+
+  document.getElementById('foot-tel').textContent = PHONE;
+  var footMail = document.getElementById('foot-mail'); footMail.textContent = SITE.email; footMail.href = 'mailto:' + SITE.email;
+  document.getElementById('foot-legal').innerHTML = ph(SITE.legalName, 'Legal business name') || 'Whole Stack Tech';
+  document.getElementById('foot-privacy').hidden = !(PREVIEW || SITE.privacyReviewed);
+  if (PREVIEW) {
+    var todo = [[/555-?01\d\d/.test(SITE.phone), 'real phone number'], [!SITE.formEndpoint, 'form connection'], [TEAM.some(function (m) { return !m.name || !m.years || !m.past || !m.photo; }), 'team details'], [SITE.reviews.some(function (r) { return !r.quote; }), 'reviews'], [!SITE.reviewsUrl, 'Google reviews link'], [!SITE.legalName, 'legal name'], [!SITE.insurance, 'insurance'], [!SITE.certs.length, 'certifications'], [!SITE.remoteTool, 'remote support program'], [!SITE.privacyReviewed, 'privacy policy check']].filter(function (x) { return x[0]; }).map(function (x) { return x[1]; });
+    if (todo.length) { var bar = document.getElementById('ph-bar'); bar.innerHTML = '<div class="wrap"><b>Preview only. Still to fill in:</b> ' + todo.join(', ') + '.</div>'; bar.hidden = false; }
+  }
 
   window.addEventListener('hashchange', render);
   render();
